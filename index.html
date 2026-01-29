@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>בנק הנפש 💎</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --pink: #FFD6E0;
+            --pink-dark: #FFB6C8;
+            --mint: #B8E8D0;
+            --mint-dark: #8DD4B8;
+            --gold: #D4AF37;
+            --gold-light: #F0D060;
+            --white: #FFFAF5;
+            --purple: #E8D4F0;
+            --purple-dark: #D4B8E0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: var(--pink);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .bsd {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 18px;
+            color: var(--gold);
+            font-weight: bold;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        h1 {
+            text-align: center;
+            color: var(--gold);
+            font-size: 38px;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .bank-card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+            border: 3px solid var(--gold);
+            margin-bottom: 25px;
+        }
+        
+        .balances-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            justify-content: center;
+        }
+        
+        .balance-box {
+            width: 140px;
+            height: 100px;
+            text-align: center;
+            padding: 12px 8px;
+            border-radius: 20px;
+            border: 2px solid var(--gold);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .balance-box.soul-balance {
+            background: var(--pink);
+        }
+        
+        .balance-box.deposit-balance {
+            background: var(--mint);
+        }
+        
+        .balance-box.invested-balance {
+            background: var(--purple);
+        }
+        
+        .balance-label {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .balance-amount {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--gold);
+        }
+        
+        .wallet-contents {
+            background: var(--mint);
+            border-radius: 15px;
+            padding: 20px;
+            min-height: 100px;
+            border: 2px dashed var(--mint-dark);
+            margin-bottom: 20px;
+        }
+        
+        .wallet-contents-title {
+            text-align: center;
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .coins-in-wallet {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .coin-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .coin-count {
+            font-size: 14px;
+            font-weight: bold;
+            color: #555;
+            background: white;
+            padding: 2px 10px;
+            border-radius: 10px;
+        }
+        
+        .empty-wallet {
+            text-align: center;
+            color: #888;
+            font-style: italic;
+            padding: 30px;
+        }
+        
+        .deposit-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            border: 2px solid var(--pink-dark);
+        }
+        
+        .section-title {
+            text-align: center;
+            color: var(--gold);
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+        
+        .subsection-title {
+            text-align: center;
+            font-size: 16px;
+            color: #666;
+            margin: 15px 0 10px 0;
+        }
+        
+        .coin-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .coin-btn {
+            width: 100px;
+            padding: 12px 8px;
+            font-size: 12px;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        
+        .coin-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .coin-btn.bronze { background: #cd7f32; color: white; }
+        .coin-btn.silver { background: #c0c0c0; color: #404040; }
+        .coin-btn.gold { background: var(--gold); color: white; }
+        .coin-btn.platinum { background: #e5e4e2; color: #404040; border: 2px solid #a0a0a0; }
+        .coin-btn.diamond { background: #b9f2ff; color: #006064; border: 2px solid #4dd0e1; }
+        
+        .actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            padding: 15px 25px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .soul-btn { background: var(--gold); color: white; border: 2px solid #b8960e; }
+        .deposit-btn { background: var(--mint); color: #2d5a40; border: 2px solid var(--mint-dark); }
+        .invest-btn { background: var(--purple); color: #5a3d6a; border: 2px solid var(--purple-dark); }
+        .reset-btn { background: var(--pink); color: #8b4050; border: 2px solid var(--pink-dark); }
+        
+        .history-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            border: 3px solid var(--gold);
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .history-item {
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .history-deposit { background: #e8f8e8; border-right: 4px solid var(--mint-dark); }
+        .history-soul { background: #fff0f5; border-right: 4px solid var(--pink-dark); }
+        .history-savings { background: #f0e8f8; border-right: 4px solid var(--purple-dark); }
+        .history-invest { background: #fff8e0; border-right: 4px solid var(--gold); }
+        
+        .history-text { font-size: 14px; }
+        .history-amount { font-weight: bold; font-size: 16px; color: var(--gold); }
+        .history-time { color: #888; font-size: 12px; }
+        
+        .no-history {
+            text-align: center;
+            color: #888;
+            font-style: italic;
+            padding: 20px;
+        }
+        
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 30px;
+            max-width: 450px;
+            width: 90%;
+            border: 3px solid var(--gold);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-title {
+            text-align: center;
+            color: var(--gold);
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+        
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid var(--mint-dark);
+            border-radius: 10px;
+            background: white;
+        }
+        
+        .form-textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .modal-btn {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        
+        .modal-confirm { background: var(--mint); color: #2d5a40; border: 2px solid var(--mint-dark); }
+        .modal-cancel { background: var(--pink); color: #8b4050; border: 2px solid var(--pink-dark); }
+        
+        .error-message {
+            color: #c03030;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .success-message {
+            color: #308050;
+            text-align: center;
+            padding: 20px;
+            font-size: 18px;
+        }
+        
+        .affirmation-display {
+            background: var(--mint);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 18px;
+            color: #444;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        
+        .coin-visual {
+            font-size: 40px;
+            margin-bottom: 5px;
+        }
+        
+        @keyframes deposit-animation {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .depositing { animation: deposit-animation 0.3s ease; }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .sparkle { animation: sparkle 1s infinite; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="bsd">בס"ד</div>
+        <h1>💎 בנק הנפש 💎</h1>
+        
+        <div class="bank-card">
+            <div class="balances-row">
+                <div class="balance-box soul-balance">
+                    <div class="balance-label">💖 הערכה עצמית</div>
+                    <div class="balance-amount" id="soulBalance">0</div>
+                </div>
+                <div class="balance-box deposit-balance">
+                    <div class="balance-label">💪 ביטחון עצמי</div>
+                    <div class="balance-amount" id="confidenceBalance">0</div>
+                </div>
+                <div class="balance-box invested-balance">
+                    <div class="balance-label">✨ דימוי עצמי</div>
+                    <div class="balance-amount" id="imageBalance">0</div>
+                </div>
+            </div>
+            
+            <div class="balances-row">
+                <div class="balance-box" style="background: #fff8dc;">
+                    <div class="balance-label">🏦 סה"כ בחשבון</div>
+                    <div class="balance-amount" id="totalBalance">0</div>
+                </div>
+                <div class="balance-box" style="background: #e8f4e8;">
+                    <div class="balance-label">🌱 בפיקדון</div>
+                    <div class="balance-amount" id="depositBalance">0</div>
+                </div>
+                <div class="balance-box" style="background: #f0e8f8;">
+                    <div class="balance-label">📈 השקעות</div>
+                    <div class="balance-amount" id="investBalance">0</div>
+                </div>
+            </div>
+            
+            <div class="wallet-contents">
+                <div class="wallet-contents-title">💝 המטבעות שלי:</div>
+                <div class="coins-in-wallet" id="walletContents">
+                    <div class="empty-wallet">עדיין לא הפקדת מטבעות 🌸</div>
+                </div>
+            </div>
+            
+            <div class="deposit-section">
+                <div class="section-title">✨ הפקדת מטבעות אהבה עצמית</div>
+                
+                <div class="subsection-title">🥉 מטבעות ברונזה - הישגים קטנים</div>
+                <div class="coin-buttons">
+                    <button class="coin-btn bronze" onclick="deposit('bronze', 'קמתי בבוקר')">קמתי בבוקר</button>
+                    <button class="coin-btn bronze" onclick="deposit('bronze', 'שתיתי מים')">שתיתי מים</button>
+                    <button class="coin-btn bronze" onclick="deposit('bronze', 'חייכתי')">חייכתי</button>
+                </div>
+                
+                <div class="subsection-title">🥈 מטבעות כסף - מאמצים</div>
+                <div class="coin-buttons">
+                    <button class="coin-btn silver" onclick="deposit('silver', 'עשיתי משהו בריא')">עשיתי משהו בריא</button>
+                    <button class="coin-btn silver" onclick="deposit('silver', 'עזרתי למישהו')">עזרתי למישהו</button>
+                    <button class="coin-btn silver" onclick="deposit('silver', 'למדתי דבר חדש')">למדתי דבר חדש</button>
+                </div>
+                
+                <div class="subsection-title">🥇 מטבעות זהב - הישגים משמעותיים</div>
+                <div class="coin-buttons">
+                    <button class="coin-btn gold" onclick="deposit('gold', 'התמודדתי עם פחד')">התמודדתי עם פחד</button>
+                    <button class="coin-btn gold" onclick="deposit('gold', 'הצבתי גבול')">הצבתי גבול</button>
+                    <button class="coin-btn gold" onclick="deposit('gold', 'סלחתי לעצמי')">סלחתי לעצמי</button>
+                </div>
+                
+                <div class="subsection-title">💎 מטבעות יהלום - ניצחונות גדולים</div>
+                <div class="coin-buttons">
+                    <button class="coin-btn diamond" onclick="deposit('diamond', 'עברתי משבר בהצלחה')">עברתי משבר בהצלחה</button>
+                    <button class="coin-btn diamond" onclick="deposit('diamond', 'אהבתי את עצמי')">אהבתי את עצמי</button>
+                    <button class="coin-btn diamond" onclick="deposit('diamond', 'הפקדה מותאמת אישית')">+ הפקדה אישית</button>
+                </div>
+            </div>
+            
+            <div class="actions">
+                <button class="action-btn soul-btn" onclick="openBoostModal('esteem')">💖 הערכה עצמית</button>
+                <button class="action-btn deposit-btn" onclick="openBoostModal('confidence')">💪 ביטחון עצמי</button>
+                <button class="action-btn invest-btn" onclick="openBoostModal('image')">✨ דימוי עצמי</button>
+            </div>
+            
+            <div class="actions" style="margin-top: 15px;">
+                <button class="action-btn" style="background: #fff8dc; color: #8b7000; border: 2px solid #d4af37;" onclick="openWithdrawModal()">🏦 משיכה לנפש</button>
+                <button class="action-btn" style="background: #e8f4e8; color: #2d5a40; border: 2px solid #8dd4b8;" onclick="openSavingsModal()">🌱 העברה לפיקדון</button>
+                <button class="action-btn" style="background: #f0e8f8; color: #5a3d6a; border: 2px solid #d4b8e0;" onclick="openInvestModal()">📈 השקעה בעצמי</button>
+                <button class="action-btn reset-btn" onclick="doReset()">🔄 התחל מחדש</button>
+            </div>
+        </div>
+        
+        <div class="history-section">
+            <div class="section-title">📜 היסטוריית הנפש</div>
+            <div id="history">
+                <div class="no-history">עדיין לא התחלת לבנות את עצמך 🌱</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Boost Modal -->
+    <div class="modal-overlay" id="boostModal">
+        <div class="modal">
+            <div class="modal-title" id="boostTitle">💖 חיזוק</div>
+            <p style="text-align: center; color: #666; margin-bottom: 15px;" id="boostDesc">
+                העבירי מטבעות לחיזוק
+            </p>
+            <div class="form-group">
+                <label class="form-label">כמה מטבעות להעביר?</label>
+                <input type="number" class="form-input" id="boostAmount" placeholder="מספר מטבעות" min="1">
+            </div>
+            <div class="error-message" id="boostError"></div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-confirm" onclick="confirmBoost()">חזקי! 💪</button>
+                <button class="modal-btn modal-cancel" onclick="closeBoostModal()">ביטול</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Withdraw Modal -->
+    <div class="modal-overlay" id="withdrawModal">
+        <div class="modal">
+            <div class="modal-title">🏦 משיכה לנפש</div>
+            <p style="text-align: center; color: #666; margin-bottom: 15px;">
+                משכי מהמאגר שלך אמירה מחזקת לנפש
+            </p>
+            <div class="affirmation-display" id="affirmationDisplay">
+                לחצי על "קבלי אמירה" לקבלת מסר מחזק ✨
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-confirm" onclick="getAffirmation()">🌟 קבלי אמירה</button>
+                <button class="modal-btn modal-cancel" onclick="closeWithdrawModal()">סגירה</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Savings Modal -->
+    <div class="modal-overlay" id="savingsModal">
+        <div class="modal">
+            <div class="modal-title">🌱 העברה לפיקדון</div>
+            <p style="text-align: center; color: #666; margin-bottom: 15px;">
+                שמרי מטבעות לימים קשים יותר
+            </p>
+            <div class="form-group">
+                <label class="form-label">כמה מטבעות להעביר לפיקדון?</label>
+                <input type="number" class="form-input" id="savingsAmount" placeholder="מספר מטבעות" min="1">
+            </div>
+            <div class="error-message" id="savingsError"></div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-confirm" onclick="confirmSavings()">העבירי לפיקדון 🌱</button>
+                <button class="modal-btn modal-cancel" onclick="closeSavingsModal()">ביטול</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Invest Modal -->
+    <div class="modal-overlay" id="investModal">
+        <div class="modal">
+            <div class="modal-title">📈 השקעה בעצמי</div>
+            <p style="text-align: center; color: #666; margin-bottom: 15px;">
+                השקיעי מטבעות בהתחייבות לעצמך
+            </p>
+            <div class="form-group">
+                <label class="form-label">במה את רוצה להשקיע?</label>
+                <select class="form-select" id="investType">
+                    <option value="">-- בחרי תחום --</option>
+                    <option value="health">🏃‍♀️ בריאות וכושר</option>
+                    <option value="learning">📚 לימודים והתפתחות</option>
+                    <option value="relationships">💕 יחסים ומשפחה</option>
+                    <option value="career">💼 קריירה ועבודה</option>
+                    <option value="spiritual">🙏 רוחניות ואמונה</option>
+                    <option value="creative">🎨 יצירתיות ותחביבים</option>
+                    <option value="self-care">🛁 טיפול עצמי</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">כמה מטבעות להשקיע?</label>
+                <input type="number" class="form-input" id="investAmount" placeholder="מספר מטבעות" min="1">
+            </div>
+            <div class="form-group">
+                <label class="form-label">מה ההתחייבות שלך?</label>
+                <textarea class="form-textarea" id="investCommitment" placeholder="לדוגמה: ללכת לחדר כושר 3 פעמים בשבוע"></textarea>
+            </div>
+            <div class="error-message" id="investError"></div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-confirm" onclick="confirmInvest()">השקיעי 📈</button>
+                <button class="modal-btn modal-cancel" onclick="closeInvestModal()">ביטול</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Custom Deposit Modal -->
+    <div class="modal-overlay" id="customModal">
+        <div class="modal">
+            <div class="modal-title">💎 הפקדה מותאמת אישית</div>
+            <div class="form-group">
+                <label class="form-label">על מה את גאה בעצמך?</label>
+                <textarea class="form-textarea" id="customReason" placeholder="כתבי את ההישג או הדבר הטוב שעשית..."></textarea>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-confirm" onclick="confirmCustomDeposit()">הפקידי 💎</button>
+                <button class="modal-btn modal-cancel" onclick="closeCustomModal()">ביטול</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // === RESET FUNCTION FIRST - חייב להיות ראשון! ===
+        function doReset() {
+            alert('מאפס את בנק הנפש...');
+            localStorage.removeItem('soulBankData');
+            location.reload();
+        }
+        
+        // ערכי מטבעות
+        var coinValues = {
+            bronze: 1,
+            silver: 5,
+            gold: 10,
+            platinum: 25,
+            diamond: 50
+        };
+        
+        var coinNames = {
+            bronze: 'ברונזה 🥉',
+            silver: 'כסף 🥈',
+            gold: 'זהב 🥇',
+            platinum: 'פלטינום ⚪',
+            diamond: 'יהלום 💎'
+        };
+        
+        var coinEmojis = {
+            bronze: '🥉',
+            silver: '🥈',
+            gold: '🥇',
+            platinum: '⚪',
+            diamond: '💎'
+        };
+        
+        // אמירות מחזקות
+        var affirmations = [
+            "את ראויה לאהבה ולכבוד 💖",
+            "הכוח שלך גדול ממה שאת חושבת 💪",
+            "את מספיק טובה בדיוק כמו שאת 🌟",
+            "הטעויות שלך הן הזדמנויות ללמוד 🌱",
+            "את יכולה לעשות דברים קשים ✨",
+            "הקול הפנימי שלך חכם - הקשיבי לו 🦋",
+            "את ראויה להצלחה ואושר 🌈",
+            "הגוף שלך הוא בית - התייחסי אליו באהבה 🏠",
+            "את לא לבד - יש מי שאוהב אותך 💕",
+            "כל יום הוא הזדמנות חדשה להתחיל 🌅",
+            "את יוצרת את החיים שלך בכל רגע 🎨",
+            "הפגיעות שלך היא כוח, לא חולשה 💎",
+            "את שווה יותר מכל הספקות שלך ביחד 👑",
+            "הנשמה שלך יפה ומיוחדת 🌸",
+            "את בדרך הנכונה, גם אם זה לא מרגיש ככה 🛤️"
+        ];
+        
+        // מצב
+        var state = {
+            wallet: { bronze: 0, silver: 0, gold: 0, platinum: 0, diamond: 0 },
+            esteem: 0,      // הערכה עצמית
+            confidence: 0,  // ביטחון עצמי
+            image: 0,       // דימוי עצמי
+            deposit: 0,     // פיקדון
+            invested: 0,    // השקעות
+            investments: [],
+            history: [],
+            customDeposits: []
+        };
+        
+        var currentBoostType = '';
+        
+        function loadState() {
+            var saved = localStorage.getItem('soulBankData');
+            if (saved) {
+                state = JSON.parse(saved);
+            }
+            updateDisplay();
+        }
+        
+        function saveState() {
+            localStorage.setItem('soulBankData', JSON.stringify(state));
+        }
+        
+        function getTotalCoins() {
+            var total = 0;
+            for (var coin in state.wallet) {
+                total += coinValues[coin] * state.wallet[coin];
+            }
+            return total;
+        }
+        
+        function deposit(coinType, reason) {
+            if (reason === 'הפקדה מותאמת אישית') {
+                openCustomModal();
+                return;
+            }
+            
+            state.wallet[coinType]++;
+            addHistory('deposit', coinValues[coinType], coinEmojis[coinType] + ' ' + reason);
+            saveState();
+            updateDisplay();
+            
+            document.getElementById('soulBalance').classList.add('depositing');
+            setTimeout(function() {
+                document.getElementById('soulBalance').classList.remove('depositing');
+            }, 300);
+        }
+        
+        function updateDisplay() {
+            var total = getTotalCoins();
+            document.getElementById('soulBalance').textContent = state.esteem;
+            document.getElementById('confidenceBalance').textContent = state.confidence;
+            document.getElementById('imageBalance').textContent = state.image;
+            document.getElementById('totalBalance').textContent = total;
+            document.getElementById('depositBalance').textContent = state.deposit;
+            document.getElementById('investBalance').textContent = state.invested;
+            
+            // עדכון תוכן הארנק
+            var contentsEl = document.getElementById('walletContents');
+            var html = '';
+            
+            var types = ['bronze', 'silver', 'gold', 'platinum', 'diamond'];
+            
+            for (var i = 0; i < types.length; i++) {
+                var type = types[i];
+                if (state.wallet[type] > 0) {
+                    html += '<div class="coin-item">' +
+                        '<span class="coin-visual">' + coinEmojis[type] + '</span>' +
+                        '<span class="coin-count">x' + state.wallet[type] + '</span>' +
+                    '</div>';
+                }
+            }
+            
+            if (html === '') {
+                html = '<div class="empty-wallet">עדיין לא הפקדת מטבעות 🌸</div>';
+            }
+            
+            contentsEl.innerHTML = html;
+            updateHistory();
+        }
+        
+        function addHistory(type, amount, text) {
+            var now = new Date();
+            var timeStr = now.toLocaleString('he-IL', { 
+                day: '2-digit', 
+                month: '2-digit',
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            state.history.unshift({ type: type, amount: amount, text: text, time: timeStr });
+            if (state.history.length > 30) state.history.pop();
+        }
+        
+        function updateHistory() {
+            var historyEl = document.getElementById('history');
+            
+            if (state.history.length === 0) {
+                historyEl.innerHTML = '<div class="no-history">עדיין לא התחלת לבנות את עצמך 🌱</div>';
+                return;
+            }
+            
+            var html = '';
+            for (var i = 0; i < state.history.length; i++) {
+                var item = state.history[i];
+                var className = 'history-deposit';
+                if (item.type === 'soul') className = 'history-soul';
+                if (item.type === 'savings') className = 'history-savings';
+                if (item.type === 'invest') className = 'history-invest';
+                
+                html += '<div class="history-item ' + className + '">' +
+                    '<div>' +
+                        '<div class="history-text">' + item.text + '</div>' +
+                        '<div class="history-time">' + item.time + '</div>' +
+                    '</div>' +
+                    '<span class="history-amount">+' + item.amount + '</span>' +
+                '</div>';
+            }
+            
+            historyEl.innerHTML = html;
+        }
+        
+        // Boost Modal (הערכה, ביטחון, דימוי)
+        function openBoostModal(type) {
+            currentBoostType = type;
+            var titles = {
+                esteem: '💖 חיזוק הערכה עצמית',
+                confidence: '💪 חיזוק ביטחון עצמי',
+                image: '✨ חיזוק דימוי עצמי'
+            };
+            var descs = {
+                esteem: 'העבירי מטבעות לחיזוק ההערכה העצמית שלך',
+                confidence: 'העבירי מטבעות לחיזוק הביטחון העצמי שלך',
+                image: 'העבירי מטבעות לחיזוק הדימוי העצמי שלך'
+            };
+            document.getElementById('boostTitle').textContent = titles[type];
+            document.getElementById('boostDesc').textContent = descs[type];
+            document.getElementById('boostModal').style.display = 'flex';
+            document.getElementById('boostError').textContent = '';
+            document.getElementById('boostAmount').value = '';
+        }
+        
+        function closeBoostModal() {
+            document.getElementById('boostModal').style.display = 'none';
+        }
+        
+        function confirmBoost() {
+            var amount = parseInt(document.getElementById('boostAmount').value);
+            var total = getTotalCoins();
+            
+            if (!amount || amount <= 0) {
+                document.getElementById('boostError').textContent = 'נא להזין מספר תקין';
+                return;
+            }
+            if (amount > total) {
+                document.getElementById('boostError').textContent = 'אין מספיק מטבעות!';
+                return;
+            }
+            
+            // הורדת מטבעות מהארנק
+            var remaining = amount;
+            var types = ['diamond', 'platinum', 'gold', 'silver', 'bronze'];
+            for (var i = 0; i < types.length; i++) {
+                var type = types[i];
+                while (remaining >= coinValues[type] && state.wallet[type] > 0) {
+                    state.wallet[type]--;
+                    remaining -= coinValues[type];
+                }
+            }
+            
+            var labels = {
+                esteem: { name: '💖 חיזוק הערכה עצמית', msg: 'ההערכה העצמית שלך התחזקה!' },
+                confidence: { name: '💪 חיזוק ביטחון עצמי', msg: 'הביטחון העצמי שלך התחזק!' },
+                image: { name: '✨ חיזוק דימוי עצמי', msg: 'הדימוי העצמי שלך התחזק!' }
+            };
+            
+            state[currentBoostType] += amount;
+            addHistory('soul', amount, labels[currentBoostType].name);
+            saveState();
+            updateDisplay();
+            closeBoostModal();
+            alert(labels[currentBoostType].msg);
+        }
+        
+        // Withdraw Modal (משיכה לנפש)
+        function openWithdrawModal() {
+            document.getElementById('withdrawModal').style.display = 'flex';
+            document.getElementById('affirmationDisplay').innerHTML = 'לחצי על "קבלי אמירה" לקבלת מסר מחזק ✨';
+        }
+        
+        function closeWithdrawModal() {
+            document.getElementById('withdrawModal').style.display = 'none';
+        }
+        
+        // Savings Modal (פיקדון)
+        function openSavingsModal() {
+            document.getElementById('savingsModal').style.display = 'flex';
+            document.getElementById('savingsError').textContent = '';
+            document.getElementById('savingsAmount').value = '';
+        }
+        
+        function closeSavingsModal() {
+            document.getElementById('savingsModal').style.display = 'none';
+        }
+        
+        function getAffirmation() {
+            var total = getTotalCoins();
+            if (total < 5) {
+                document.getElementById('affirmationDisplay').innerHTML = '💫 צברי עוד קצת מטבעות כדי לקבל אמירות מחזקות (צריך לפחות 5)';
+                return;
+            }
+            
+            var randomAffirmation = affirmations[Math.floor(Math.random() * affirmations.length)];
+            document.getElementById('affirmationDisplay').innerHTML = '<span class="sparkle">' + randomAffirmation + '</span>';
+            
+            // הורדת מטבע אחד מהסוג הנמוך ביותר שיש
+            var types = ['bronze', 'silver', 'gold', 'platinum', 'diamond'];
+            for (var i = 0; i < types.length; i++) {
+                if (state.wallet[types[i]] > 0) {
+                    state.wallet[types[i]]--;
+                    addHistory('soul', coinValues[types[i]], '🏦 משיכה לנפש - אמירה מחזקת');
+                    break;
+                }
+            }
+            
+            saveState();
+            updateDisplay();
+        }
+        
+        function confirmSavings() {
+            var amount = parseInt(document.getElementById('savingsAmount').value);
+            var total = getTotalCoins();
+            
+            if (!amount || amount <= 0) {
+                document.getElementById('savingsError').textContent = 'נא להזין מספר תקין';
+                return;
+            }
+            if (amount > total) {
+                document.getElementById('savingsError').textContent = 'אין מספיק מטבעות!';
+                return;
+            }
+            
+            // הורדת מטבעות מהארנק
+            var remaining = amount;
+            var types = ['diamond', 'platinum', 'gold', 'silver', 'bronze'];
+            for (var i = 0; i < types.length; i++) {
+                var type = types[i];
+                while (remaining >= coinValues[type] && state.wallet[type] > 0) {
+                    state.wallet[type]--;
+                    remaining -= coinValues[type];
+                }
+            }
+            
+            state.deposit += amount;
+            addHistory('savings', amount, '🌱 העברה לפיקדון');
+            saveState();
+            updateDisplay();
+            closeSavingsModal();
+            alert('הועבר לפיקדון בהצלחה! 🌱');
+        }
+        
+        // Invest Modal
+        function openInvestModal() {
+            document.getElementById('investModal').style.display = 'flex';
+            document.getElementById('investError').textContent = '';
+            document.getElementById('investAmount').value = '';
+            document.getElementById('investType').value = '';
+            document.getElementById('investCommitment').value = '';
+        }
+        
+        function closeInvestModal() {
+            document.getElementById('investModal').style.display = 'none';
+        }
+        
+        function confirmInvest() {
+            var amount = parseInt(document.getElementById('investAmount').value);
+            var type = document.getElementById('investType').value;
+            var commitment = document.getElementById('investCommitment').value;
+            var total = getTotalCoins();
+            
+            if (!amount || amount <= 0) {
+                document.getElementById('investError').textContent = 'נא להזין מספר מטבעות';
+                return;
+            }
+            if (!type) {
+                document.getElementById('investError').textContent = 'נא לבחור תחום להשקעה';
+                return;
+            }
+            if (!commitment) {
+                document.getElementById('investError').textContent = 'נא לכתוב התחייבות';
+                return;
+            }
+            if (amount > total) {
+                document.getElementById('investError').textContent = 'אין מספיק מטבעות!';
+                return;
+            }
+            
+            // הורדת מטבעות מהארנק
+            var remaining = amount;
+            var types = ['diamond', 'platinum', 'gold', 'silver', 'bronze'];
+            for (var i = 0; i < types.length; i++) {
+                var t = types[i];
+                while (remaining >= coinValues[t] && state.wallet[t] > 0) {
+                    state.wallet[t]--;
+                    remaining -= coinValues[t];
+                }
+            }
+            
+            state.invested += amount;
+            state.investments.push({
+                type: type,
+                amount: amount,
+                commitment: commitment,
+                date: new Date().toISOString()
+            });
+            
+            var typeNames = {
+                health: '🏃‍♀️ בריאות',
+                learning: '📚 לימודים',
+                relationships: '💕 יחסים',
+                career: '💼 קריירה',
+                spiritual: '🙏 רוחניות',
+                creative: '🎨 יצירתיות',
+                'self-care': '🛁 טיפול עצמי'
+            };
+            
+            addHistory('invest', amount, '📈 השקעה ב' + typeNames[type]);
+            saveState();
+            updateDisplay();
+            closeInvestModal();
+            alert('השקעה בוצעה בהצלחה! 📈\n\nהתחייבות: ' + commitment);
+        }
+        
+        // Custom Deposit Modal
+        function openCustomModal() {
+            document.getElementById('customModal').style.display = 'flex';
+            document.getElementById('customReason').value = '';
+        }
+        
+        function closeCustomModal() {
+            document.getElementById('customModal').style.display = 'none';
+        }
+        
+        function confirmCustomDeposit() {
+            var reason = document.getElementById('customReason').value.trim();
+            if (!reason) {
+                alert('נא לכתוב על מה את גאה');
+                return;
+            }
+            
+            state.wallet.diamond++;
+            state.customDeposits.push(reason);
+            addHistory('deposit', coinValues.diamond, '💎 ' + reason);
+            saveState();
+            updateDisplay();
+            closeCustomModal();
+            alert('הפקדת מטבע יהלום! 💎');
+        }
+        
+        // סגירת מודאל בלחיצה בחוץ
+        document.getElementById('boostModal').addEventListener('click', function(e) {
+            if (e.target === this) closeBoostModal();
+        });
+        document.getElementById('withdrawModal').addEventListener('click', function(e) {
+            if (e.target === this) closeWithdrawModal();
+        });
+        document.getElementById('savingsModal').addEventListener('click', function(e) {
+            if (e.target === this) closeSavingsModal();
+        });
+        document.getElementById('investModal').addEventListener('click', function(e) {
+            if (e.target === this) closeInvestModal();
+        });
+        document.getElementById('customModal').addEventListener('click', function(e) {
+            if (e.target === this) closeCustomModal();
+        });
+        
+        // טעינה
+        loadState();
+    </script>
+</body>
+</html>
